@@ -1,15 +1,64 @@
 {
-  "name": "inkdrop-black-metal",
-  "private": true,
-  "engines": {
-    "node": ">=24"
-  },
+  "name": "black-metal",
+  "version": "1.1.0",
+  "description": "One dark theme with 11 switchable Base16 Black Metal palettes for Inkdrop 6.",
+  "license": "MIT",
+  "author": "glupismeshon",
+  "repository": "https://github.com/glupismeshon/inkdrop-black-metal",
+  "keywords": [
+    "inkdrop",
+    "theme",
+    "dark",
+    "base16"
+  ],
+  "files": [
+    "lib",
+    "styles",
+    "palette.json",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "build": "python3 build.py",
+    "prepublishOnly": "generate-palette",
+    "build": "generate-palette && python3 bundle.py",
     "test": "node test.mjs"
   },
   "devDependencies": {
     "@inkdropapp/ipm-cli": "1.5.0",
-    "@inkdropapp/theme-dev-helpers": "0.7.3"
+    "@inkdropapp/theme-dev-helpers": "0.7.3",
+    "puppeteer": "25.19.0"
+  },
+  "theme": true,
+  "themeAppearance": "dark",
+  "engines": {
+    "inkdrop": "^6.0.0"
+  },
+  "styleSheets": [
+    "palette.css",
+    "ui.css",
+    "syntax.css",
+    "preview.css"
+  ],
+  "main": "./lib/main.js",
+  "configSchema": {
+    "colorScheme": {
+      "title": "Color Scheme",
+      "description": "Change the interface, editor and Markdown preview together.",
+      "type": "string",
+      "default": "Black Metal",
+      "enum": [
+        "Black Metal",
+        "Bathory",
+        "Burzum",
+        "Dark Funeral",
+        "Gorgoroth",
+        "Immortal",
+        "Khold",
+        "Marduk",
+        "Mayhem",
+        "Nile",
+        "Venom"
+      ]
+    }
   }
 }

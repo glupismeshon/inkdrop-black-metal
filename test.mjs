@@ -1,33 +1,60 @@
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
+import puppeteer from 'puppeteer'
 
-const read = path => readFileSync(path, 'utf8')
-const schemes = JSON.parse(read('schemes.json'))
-const names = Object.keys(schemes).filter(n => n.endsWith('.yaml')).map(n => n.slice(0,-5))
-assert.equal(names.length, 11)
-assert.deepEqual(readdirSync('packages').filter(n=>!n.startsWith('.')).sort(), names.sort())
-for (const name of names) {
-  const cwd = 'packages/' + name
-  const pkg = JSON.parse(read(cwd + '/package.json'))
-  const palette = JSON.parse(read(cwd + '/palette.json'))
-  assert.equal(pkg.name, name)
-  assert.equal(pkg.theme, true)
-  assert.equal(pkg.themeAppearance, 'dark')
-  assert.equal(palette.name, name)
-  assert.equal(palette.themeDevHelpersVersion, pkg.devDependencies['@inkdropapp/theme-dev-helpers'])
-  assert.deepEqual(pkg.styleSheets, ['ui.css','syntax.css','preview.css'])
-  const accent = '#' + schemes[name+'.yaml'].match(/base0B: "([a-f0-9]{6})"/)[1]
-  assert.equal(palette['--syntax-heading-color'], accent)
-  assert.equal(palette['--mde-preview-heading-color'], accent)
-  for (const sheet of pkg.styleSheets) {
-    const css = read(cwd + '/styles/' + sheet)
-    const tokens = [...css.matchAll(/(--[\w-]+): (#[\da-f]+);/g)]
-    assert(tokens.length > 5)
-    for (const [,key,value] of tokens) assert.equal(palette[key], value, name+' '+key)
+const read = file => readFileSync(file, 'utf8')
+const pkg = JSON.parse(read('package.json'))
+const palette = JSON.parse(read('palette.json'))
+const sources = JSON.parse(read('schemes.json'))
+const choices = pkg.configSchema.colorScheme
+assert.equal(pkg.name, 'black-metal')
+assert.equal(pkg.theme, true)
+assert.equal(palette.name, pkg.name)
+assert.equal(palette['--syntax-heading-color'], '#dd9999')
+assert.equal(choices.default, 'Black Metal')
+assert.equal(new Set(choices.enum).size, 11)
+const [pack] = JSON.parse(execFileSync('npm', ['pack','--dry-run','--offline','--ignore-scripts','--json']))
+const expected = ['LICENSE','README.md','package.json','palette.json','lib/main.js',
+  ...pkg.styleSheets.map(file => 'styles/' + file)]
+assert.deepEqual(pack.files.map(f => f.path).sort(), expected.sort())
+
+const browser = await puppeteer.launch()
+try {
+  const page = await browser.newPage()
+  for (const sheet of pkg.styleSheets) await page.addStyleTag({path:'styles/'+sheet})
+  // Exercise the actual entry point with Inkdrop's config observer contract.
+  await page.evaluate(() => { window.module = { exports: {} } })
+  await page.addScriptTag({path:pkg.main})
+  await page.evaluate(() => {
+    window.env = { config: { observe(key, handler) {
+      if (key !== 'black-metal.colorScheme' || window.switchTo) throw Error(key)
+      window.switchTo = handler
+      handler('Immortal')
+      return { dispose() { delete window.switchTo } }
+    } } }
+    module.exports.activate(env)
+  })
+  const colors = () => page.evaluate(() => {
+    const css = getComputedStyle(document.documentElement)
+    return ['primary-color','syntax-heading-color','mde-preview-heading-color',
+      'mde-preview-blockquote-border-color','editor-focused-selection-background',
+      'sidebar-menu-item-active-background'].map(k => css.getPropertyValue('--'+k).trim())
+  })
+  assert.equal((await colors())[0], '#7799bb')
+  for (const choice of [...choices.enum, choices.default]) {
+    const key = choice === choices.default ? 'black-metal' : 'black-metal-'+choice.toLowerCase().replaceAll(' ','-')
+    const source = sources[key+'.yaml']
+    const [a,b] = [...source.matchAll(/base0[AB]: "([a-f0-9]{6})"/g)].map(m => '#'+m[1])
+    await page.evaluate(value => window.switchTo(value), choice)
+    assert.deepEqual(await colors(), [b,b,b,a,a+'66',a+'44'])
+    console.log(choice, b)
   }
-  const [pack] = JSON.parse(execFileSync('npm',['pack','--dry-run','--offline','--ignore-scripts','--json'],{cwd}))
-  const expected = ['LICENSE','README.md','package.json','palette.json',...pkg.styleSheets.map(s=>'styles/'+s)]
-  assert.deepEqual(pack.files.map(f => f.path).sort(), expected.sort())
-  console.log(name, accent, 'OK')
+  assert(await page.evaluate(() => {
+    module.exports.activate(env)
+    module.exports.deactivate()
+    return !window.switchTo && !document.documentElement.hasAttribute('data-black-metal')
+  }))
+} finally {
+  await browser.close()
 }

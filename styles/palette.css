@@ -1,0 +1,68 @@
+@layer theme {
+  :root {
+    --bm-accent: #a06666;
+    --bm-highlight: #dd9999;
+    --bm-selection: #a0666644;
+    --bm-focus: #a0666666;
+  }
+  :root[data-black-metal="Bathory"] {
+    --bm-accent: #e78a53;
+    --bm-highlight: #fbcb97;
+    --bm-selection: #e78a5344;
+    --bm-focus: #e78a5366;
+  }
+  :root[data-black-metal="Burzum"] {
+    --bm-accent: #99bbaa;
+    --bm-highlight: #ddeecc;
+    --bm-selection: #99bbaa44;
+    --bm-focus: #99bbaa66;
+  }
+  :root[data-black-metal="Dark Funeral"] {
+    --bm-accent: #5f81a5;
+    --bm-highlight: #d0dfee;
+    --bm-selection: #5f81a544;
+    --bm-focus: #5f81a566;
+  }
+  :root[data-black-metal="Gorgoroth"] {
+    --bm-accent: #8c7f70;
+    --bm-highlight: #9b8d7f;
+    --bm-selection: #8c7f7044;
+    --bm-focus: #8c7f7066;
+  }
+  :root[data-black-metal="Immortal"] {
+    --bm-accent: #556677;
+    --bm-highlight: #7799bb;
+    --bm-selection: #55667744;
+    --bm-focus: #55667766;
+  }
+  :root[data-black-metal="Khold"] {
+    --bm-accent: #974b46;
+    --bm-highlight: #eceee3;
+    --bm-selection: #974b4644;
+    --bm-focus: #974b4666;
+  }
+  :root[data-black-metal="Marduk"] {
+    --bm-accent: #626b67;
+    --bm-highlight: #a5aaa7;
+    --bm-selection: #626b6744;
+    --bm-focus: #626b6766;
+  }
+  :root[data-black-metal="Mayhem"] {
+    --bm-accent: #eecc6c;
+    --bm-highlight: #f3ecd4;
+    --bm-selection: #eecc6c44;
+    --bm-focus: #eecc6c66;
+  }
+  :root[data-black-metal="Nile"] {
+    --bm-accent: #777755;
+    --bm-highlight: #aa9988;
+    --bm-selection: #77775544;
+    --bm-focus: #77775566;
+  }
+  :root[data-black-metal="Venom"] {
+    --bm-accent: #79241f;
+    --bm-highlight: #f8f7f2;
+    --bm-selection: #79241f44;
+    --bm-focus: #79241f66;
+  }
+}

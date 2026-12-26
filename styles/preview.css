@@ -6,11 +6,11 @@
     --mde-preview-heading-border-color: #333333;
     --mde-preview-codeblock-text-color: #c1c1c1;
     --mde-preview-blockquote-text-color: #999999;
-    --mde-preview-heading-color: #a5aaa7;
-    --mde-preview-link-color: #a5aaa7;
-    --mde-preview-inline-code-text-color: #a5aaa7;
-    --mde-preview-strong-color: #a5aaa7;
-    --mde-preview-blockquote-border-color: #626b67;
-    --mde-preview-list-marker-color: #626b67;
+    --mde-preview-heading-color: var(--bm-highlight);
+    --mde-preview-link-color: var(--bm-highlight);
+    --mde-preview-inline-code-text-color: var(--bm-highlight);
+    --mde-preview-strong-color: var(--bm-highlight);
+    --mde-preview-blockquote-border-color: var(--bm-accent);
+    --mde-preview-list-marker-color: var(--bm-accent);
   }
 }
