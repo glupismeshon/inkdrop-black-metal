@@ -128,3 +128,14 @@ try {
     console.log(platform,'shortcut simulation passed')
   }
 } finally { await browser.close() }
+
+// Inkdrop resolves relative README URLs against my.inkdrop.app/plugins/.
+const links = [...read('README.md').matchAll(/\]\(([^)]+)\)/g)].map(m => new URL(m[1]))
+const gallery = links.filter(u => u.pathname.includes('/comparisons/'))
+assert.equal(new Set(gallery.map(u=>u.href)).size, choices.enum.length * 4)
+for (const url of gallery) {
+  assert.equal(url.origin, 'https://raw.githubusercontent.com')
+  const path = url.pathname.slice(url.pathname.indexOf('comparisons/'))
+  const png = readFileSync(path)
+  assert.equal(png.readUInt32BE(16), path.endsWith('-preview.png') ? 960 : 3840)
+}

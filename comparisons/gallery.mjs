@@ -6,7 +6,8 @@ const slug=n=>n.toLowerCase().replaceAll(' ','-')
 const modes=['Original','Enhanced']
 const heading='## Acrylic and Solid'
 const intro='Each image pairs Acrylic on the left with Solid on the right. Bathory uses the original macOS captures. The other ten previews simulate each palette by recoloring the same captures using the theme CSS. Actual Acrylic colors depend on the desktop background.'
-const table=names.map(n=>'| '+n+' | '+modes.map(m=>'[!['+n+' '+m+'](comparisons/'+slug(n)+'/'+m+'-preview.png)](comparisons/'+slug(n)+'/'+m+'.png)').join(' | ')+' |').join('\n')
+const raw = 'https://raw.githubusercontent.com/glupismeshon/inkdrop-black-metal/main/comparisons/'
+const table=names.map(n=>'| '+n+' | '+modes.map(m=>'[!['+n+' '+m+']('+raw+slug(n)+'/'+m+'-preview.png)]('+raw+slug(n)+'/'+m+'.png)').join(' | ')+' |').join('\n')
 const before=read('../README.md','utf8')
 const section=heading+'\n\n'+intro+' Click a preview for the 4K image.\n\n| Scheme | Original | Enhanced |\n| --- | --- | --- |\n'+table+'\n\n'
 write('../README.md',before.split(heading)[0].split('## Variants')[0]+section+'## Variants'+before.split('## Variants')[1])
