@@ -81,4 +81,50 @@ try {
     module.exports.deactivate()
     return !Object.keys(handlers).length && !document.querySelector('[data-black-metal],[data-bm-intensity]')
   }))
+
+  for (const platform of ['darwin','win32']) {
+    await page.evaluate(({platform,names})=>{
+      document.body.className = 'platform-'+platform
+      document.body.innerHTML = '<input><div class="cm-editor"><div class="cm-content" contenteditable="true" role="textbox"></div></div>'
+      const settings = {'black-metal.keyboardShortcuts':true,'black-metal.colorScheme':names[0]}
+      let vim = false, commands
+      env.packages = {isPackageActive: () => vim}
+      env.commands = {add(node,map){commands=map;return {dispose(){commands=null}}}}
+      env.config.get = k => settings[k]
+      env.config.set = (k,v) => {settings[k]=v;handlers[k](v)}
+      module.exports.activate(env)
+      module.exports.activate(env)
+      const shiftKey=platform==='win32'
+      const key=(code,extra={},target=document.body)=>{
+        const e=new KeyboardEvent('keydown',{code,ctrlKey:true,shiftKey,bubbles:true,cancelable:true,...extra})
+        target.dispatchEvent(e)
+      }
+      const check=i=>{
+        if(settings['black-metal.colorScheme']!==names[i])throw Error('Expected '+names[i])
+      }
+      for(let i=1;i<=names.length;i++){
+        key('BracketLeft',{key:'х'})
+        check(i%names.length)
+      }
+      key('BracketRight');check(names.length-1)
+      commands['black-metal:next-scheme']();check(0)
+      for(const extra of [{altKey:true},{metaKey:true},{repeat:true},{ctrlKey:false},{isComposing:true}])key('BracketLeft',extra)
+      key('BracketLeft',{},document.querySelector('input'))
+      document.body.addEventListener('keydown',e=>e.preventDefault(),{once:true})
+      key('BracketLeft');check(0)
+      vim=true
+      const editor=document.querySelector('.cm-content')
+      key('BracketLeft',{shiftKey:false},editor);check(0)
+      key('BracketRight',{shiftKey:false},editor);check(0)
+      key('BracketLeft',{shiftKey:true},editor);check(1)
+      settings['black-metal.keyboardShortcuts']=false
+      key('BracketLeft');check(1)
+      commands['black-metal:previous-scheme']();check(0)
+      settings['black-metal.keyboardShortcuts']=true
+      module.exports.deactivate()
+      key('BracketLeft');check(0)
+      if(commands || Object.keys(handlers).length)throw Error('Leaked commands or subscriptions')
+    },{platform,names:choices.enum})
+    console.log(platform,'shortcut simulation passed')
+  }
 } finally { await browser.close() }

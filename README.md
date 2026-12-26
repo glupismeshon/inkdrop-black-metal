@@ -12,6 +12,18 @@ One dark theme with 11 switchable [Base16 Black Metal palettes](https://github.c
 
 If upgrading from separate packages, first move all old `black-metal` and `black-metal-*` folders outside the packages directory with Inkdrop closed. Choose your previous variant in Color Scheme after installation.
 
+## Keyboard shortcuts
+
+| Platform | Next scheme | Previous scheme |
+| --- | --- | --- |
+| macOS | `Control + [` | `Control + ]` |
+| Windows | `Ctrl + Shift + [` | `Ctrl + Shift + ]` |
+| macOS with Vim in the editor | `Control + Shift + [` | `Control + Shift + ]` |
+
+Use the two physical keys immediately to the right of **P** on a US keyboard (Х and Ъ on a Russian keyboard). The Shift shortcuts also work elsewhere on macOS. The selection wraps around and is saved without changing accent intensity. Shortcuts skip form fields and already handled events.
+
+If another tool uses these keys, turn off **Keyboard shortcuts** in the theme settings. You can bind `black-metal:next-scheme` and `black-metal:previous-scheme` in your personal keymap.
+
 ## Acrylic and Solid
 
 Each image pairs Acrylic on the left with Solid on the right. Bathory uses the original macOS captures. The other ten previews simulate each palette by recoloring the same captures using the theme CSS. Actual Acrylic colors depend on the desktop background. Click a preview for the 4K image.
