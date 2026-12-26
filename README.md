@@ -8,7 +8,27 @@ One dark theme with 11 switchable [Base16 Black Metal palettes](https://github.c
 2. Move that folder into the [Inkdrop packages directory](https://docs.inkdrop.app/reference/user-data-directory). On macOS the manifest should be at `~/Library/Application Support/inkdrop/packages/black-metal/package.json`.
 3. Restart Inkdrop. Select **Black Metal** in **Preferences → Themes**. Open the menu on its card, then **Plugin detail → Settings → Color Scheme**. Inkdrop saves the selection.
 
+**Accent intensity** is in the same panel. Choose **Enhanced** (default) for tinted sidebars, code blocks and distinct colors for keywords, functions and strings. Choose **Original** to keep the Base16 accents on neutral surfaces. Both modes follow Inkdrop’s Acrylic setting. The registry preview shows the default scheme in Enhanced mode.
+
 If upgrading from separate packages, first move all old `black-metal` and `black-metal-*` folders outside the packages directory with Inkdrop closed. Choose your previous variant in Color Scheme after installation.
+
+## Acrylic and Solid
+
+Each image pairs Acrylic on the left with Solid on the right. Bathory uses the original macOS captures. The other ten previews simulate each palette by recoloring the same captures using the theme CSS. Actual Acrylic colors depend on the desktop background. Click a preview for the 4K image.
+
+| Scheme | Original | Enhanced |
+| --- | --- | --- |
+| Black Metal | [![Black Metal Original](comparisons/black-metal/Original-preview.png)](comparisons/black-metal/Original.png) | [![Black Metal Enhanced](comparisons/black-metal/Enhanced-preview.png)](comparisons/black-metal/Enhanced.png) |
+| Bathory | [![Bathory Original](comparisons/bathory/Original-preview.png)](comparisons/bathory/Original.png) | [![Bathory Enhanced](comparisons/bathory/Enhanced-preview.png)](comparisons/bathory/Enhanced.png) |
+| Burzum | [![Burzum Original](comparisons/burzum/Original-preview.png)](comparisons/burzum/Original.png) | [![Burzum Enhanced](comparisons/burzum/Enhanced-preview.png)](comparisons/burzum/Enhanced.png) |
+| Dark Funeral | [![Dark Funeral Original](comparisons/dark-funeral/Original-preview.png)](comparisons/dark-funeral/Original.png) | [![Dark Funeral Enhanced](comparisons/dark-funeral/Enhanced-preview.png)](comparisons/dark-funeral/Enhanced.png) |
+| Gorgoroth | [![Gorgoroth Original](comparisons/gorgoroth/Original-preview.png)](comparisons/gorgoroth/Original.png) | [![Gorgoroth Enhanced](comparisons/gorgoroth/Enhanced-preview.png)](comparisons/gorgoroth/Enhanced.png) |
+| Immortal | [![Immortal Original](comparisons/immortal/Original-preview.png)](comparisons/immortal/Original.png) | [![Immortal Enhanced](comparisons/immortal/Enhanced-preview.png)](comparisons/immortal/Enhanced.png) |
+| Khold | [![Khold Original](comparisons/khold/Original-preview.png)](comparisons/khold/Original.png) | [![Khold Enhanced](comparisons/khold/Enhanced-preview.png)](comparisons/khold/Enhanced.png) |
+| Marduk | [![Marduk Original](comparisons/marduk/Original-preview.png)](comparisons/marduk/Original.png) | [![Marduk Enhanced](comparisons/marduk/Enhanced-preview.png)](comparisons/marduk/Enhanced.png) |
+| Mayhem | [![Mayhem Original](comparisons/mayhem/Original-preview.png)](comparisons/mayhem/Original.png) | [![Mayhem Enhanced](comparisons/mayhem/Enhanced-preview.png)](comparisons/mayhem/Enhanced.png) |
+| Nile | [![Nile Original](comparisons/nile/Original-preview.png)](comparisons/nile/Original.png) | [![Nile Enhanced](comparisons/nile/Enhanced-preview.png)](comparisons/nile/Enhanced.png) |
+| Venom | [![Venom Original](comparisons/venom/Original-preview.png)](comparisons/venom/Original.png) | [![Venom Enhanced](comparisons/venom/Enhanced-preview.png)](comparisons/venom/Enhanced.png) |
 
 ## Variants
 

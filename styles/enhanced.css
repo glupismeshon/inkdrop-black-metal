@@ -1,0 +1,85 @@
+/* Use the same default in the static registry preview and the live theme. */
+@layer theme {
+  :root { --bm-tint: #cd6888; --bm-ink: #f19eb7; }
+  :root[data-black-metal="Bathory"] { --bm-tint: #eb833b; --bm-ink: #ffb574; }
+  :root[data-black-metal="Burzum"] { --bm-tint: #6fab7e; --bm-ink: #a8dbab; }
+  :root[data-black-metal="Dark Funeral"] { --bm-tint: #53b8cd; --bm-ink: #9ce4fa; }
+  :root[data-black-metal="Gorgoroth"] { --bm-tint: #ad7658; --bm-ink: #d9ad91; }
+  :root[data-black-metal="Immortal"] { --bm-tint: #5789d9; --bm-ink: #92baff; }
+  :root[data-black-metal="Khold"] { --bm-tint: #ae345b; --bm-ink: #e989a3; }
+  :root[data-black-metal="Marduk"] { --bm-tint: #58847d; --bm-ink: #9cbfb8; }
+  :root[data-black-metal="Mayhem"] { --bm-tint: #dca633; --bm-ink: #f5d16a; }
+  :root[data-black-metal="Nile"] { --bm-tint: #97974d; --bm-ink: #cccd86; }
+  :root[data-black-metal="Venom"] { --bm-tint: #cb3831; --bm-ink: #ff8075; }
+
+  :root:not([data-bm-intensity="Original"]) {
+    --bm-highlight: var(--bm-ink);
+    --bm-accent: var(--bm-tint);
+    --bm-selection: color-mix(in srgb, var(--bm-tint) 34%, #101010);
+    --bm-focus: color-mix(in srgb, var(--bm-tint) 49%, transparent);
+    --bm-code: color-mix(in srgb, var(--bm-tint) 14%, #101011);
+    --bm-string: color-mix(in srgb, var(--bm-ink) 48%, #fff0cf);
+    --bm-function: color-mix(in srgb, var(--bm-ink) 52%, #c6dfff);
+  }
+}
+
+@layer theme.ui {
+  :root[data-bm-intensity="Original"]:has(body.acrylic-window) {
+    --page-background: transparent;
+    --sidebar-background: rgb(0 0 0 / 10%);
+    --note-list-bar-background: rgb(23 23 23 / 50%);
+    --editor-background: rgb(10 10 10 / 60%);
+  }
+  :root:not([data-bm-intensity="Original"]) {
+    --sidebar-background: color-mix(in srgb, var(--bm-tint) 18%, #101011);
+    --note-list-bar-background: color-mix(in srgb, var(--bm-tint) 9%, #101011);
+    --note-list-bar-section-header-background: var(--note-list-bar-background);
+    --note-list-bar-pinned-section-header-background: var(--note-list-bar-background);
+    --sidebar-menu-active-item-color: #fff;
+    --sidebar-menu-item-active-background: var(--bm-ink);
+    --note-list-view-item-active-background: var(--bm-ink);
+    --note-list-view-item-header-color: var(--bm-function);
+    --note-list-view-item-color: #bcbcbc;
+    --note-list-view-item-date-color: #bababa;
+  }
+  :root:not([data-bm-intensity="Original"]):has(body.acrylic-window) {
+    --page-background: transparent;
+    --sidebar-background: color-mix(in srgb, var(--bm-tint) 23%, #09090a80);
+    --note-list-bar-background: color-mix(in srgb, var(--bm-tint) 12%, #08080999);
+    --editor-background: rgb(0 0 0 / 68%);
+  }
+}
+
+@layer theme.syntax {
+  :root:has(body.acrylic-window) { --editor-background-color: transparent; }
+  :root:not([data-bm-intensity="Original"]) {
+    --md-codeblock-background-color: var(--bm-code);
+    --md-codeblock-border-color: var(--bm-selection);
+    --md-inline-code-background-color: var(--bm-code);
+    --syntax-string-color: var(--bm-string);
+    --syntax-string-special-color: var(--bm-string);
+    --syntax-string-constant-color: var(--bm-string);
+    --syntax-string-standard-color: var(--bm-string);
+    --syntax-name-function-color: var(--bm-function);
+    --syntax-variable-name-function-color: var(--bm-function);
+    --syntax-property-name-function-color: var(--bm-function);
+    --syntax-macro-name-color: var(--bm-function);
+    --syntax-class-name-color: var(--bm-function);
+    --syntax-number-color: var(--bm-string);
+    --syntax-integer-color: var(--bm-string);
+    --syntax-float-color: var(--bm-string);
+    --syntax-list-color: var(--bm-ink);
+    --syntax-comment-color: #ababab;
+    --editor-selection-background: var(--bm-selection);
+    --editor-active-line-background-color: color-mix(in srgb, var(--bm-tint) 10%, transparent);
+  }
+}
+
+@layer theme.preview {
+  :root:not([data-bm-intensity="Original"]) {
+    --mde-preview-codeblock-background-color: var(--bm-code);
+    --mde-preview-codeblock-border-color: var(--bm-selection);
+    --mde-preview-inline-code-background-color: var(--bm-code);
+    --mde-preview-inline-code-text-color: var(--bm-string);
+  }
+}

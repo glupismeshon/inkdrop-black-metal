@@ -1,6 +1,6 @@
 {
   "name": "black-metal",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "One dark theme with 11 switchable Base16 Black Metal palettes for Inkdrop 6.",
   "license": "MIT",
   "author": "glupismeshon",
@@ -37,7 +37,8 @@
     "palette.css",
     "ui.css",
     "syntax.css",
-    "preview.css"
+    "preview.css",
+    "enhanced.css"
   ],
   "main": "./lib/main.js",
   "configSchema": {
@@ -59,6 +60,16 @@
         "Nile",
         "Venom"
       ]
+    },
+    "accentIntensity": {
+      "title": "Accent intensity",
+      "type": "string",
+      "default": "Enhanced",
+      "enum": [
+        "Original",
+        "Enhanced"
+      ],
+      "description": "Original uses the Base16 colors. Enhanced adds tinted panels, code blocks and richer syntax highlighting."
     }
   }
 }
