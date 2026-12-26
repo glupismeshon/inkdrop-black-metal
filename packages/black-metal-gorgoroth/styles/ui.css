@@ -1,0 +1,30 @@
+@layer theme.ui {
+  :root {
+    --page-background: #000000;
+    --sidebar-background: #121212;
+    --note-list-bar-background: #121212;
+    --note-list-bar-section-header-background: #121212;
+    --note-list-bar-pinned-section-header-background: #121212;
+    --input-background: #222222;
+    --secondary-color: #222222;
+    --note-list-view-item-selected-background: #222222;
+    --text-color: #c1c1c1;
+    --input-color: #c1c1c1;
+    --sidebar-menu-item-color: #c1c1c1;
+    --note-list-view-item-header-color: #c1c1c1;
+    --sidebar-menu-section-color: #999999;
+    --note-list-view-item-date-color: #999999;
+    --note-list-view-item-color: #999999;
+    --light-primary-color: #9b8d7f;
+    --link-color: #9b8d7f;
+    --link-hover-color: #9b8d7f;
+    --sidebar-menu-active-item-color: #9b8d7f;
+    --sidebar-menu-item-active-background: #8c7f7044;
+    --note-list-view-item-active-background: #8c7f7044;
+    --primary-color: #9b8d7f;
+    --primary-color-hover: #c1c1c1;
+    --primary-color-focus: #c1c1c1;
+    --primary-color-down: #c1c1c1;
+    --primary-color-active: #c1c1c1;
+  }
+}
